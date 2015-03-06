@@ -12,14 +12,16 @@ No. I've only translated and proxified the OCCI calls I needed for my own softwa
 I haven't really put any. BSD I guess. Or public domain. If that really matters to you, consider I'm licensing it the way you want. I hereby allow you to sub-license this code to any license you want. Of course, anything that doesn't imply any warranty from my end. This software Works For Me, but it might crash your computer, induce data loss, eat babies and melt your face. I'm not responsible for any of this.
 # Allright, how do I use this code ?
 Here's how my own code is doing:
-`#ifdef __MINGW32__`
-`#include "OCCI-proxy.h"`
-`#define ORAPREFIX occi_proxy`
-`#else`
-`#include <occi.h>`
-`#define ORAPREFIX oracle::occi`
-`#endif`
-`using namespace ORAPREFIX;`
+```
+#ifdef __MINGW32__
+#include "OCCI-proxy.h"
+#define ORAPREFIX occi_proxy
+#else
+#include <occi.h>
+#define ORAPREFIX oracle::occi
+#endif
+using namespace ORAPREFIX;
+```
 
 And that's about it! The OCCI-proxy.h fakes most of the OCCI classes, inside the occi_proxy namespace. So just swap oracle::occi for occi_proxy, and load OCCI-proxy.h instead of occi.h, and you're done!
 #Isn't that software pointless ? Why not recoding your own OCI glue instead of using Oracle's ?
